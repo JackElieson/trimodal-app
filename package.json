@@ -1,0 +1,49 @@
+{
+	"name": "trimodal-web",
+	"version": "0.0.1",
+	"description": "Self-hosted training app that models how lifting and cardio affect each other.",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"db:generate": "drizzle-kit generate",
+		"oracle": "node oracle/run.mjs",
+		"import:backup": "tsx scripts/import-backup.ts",
+		"garmin:probe": "tsx scripts/garmin-probe.ts",
+		"e2e": "vite build && node tests/e2e/logger.e2e.mjs && node tests/e2e/garmin.e2e.mjs && node tests/e2e/food.e2e.mjs && node tests/e2e/trends.e2e.mjs && node tests/e2e/balance.e2e.mjs && node tests/e2e/lookup.e2e.mjs && node tests/e2e/analyze.e2e.mjs",
+		"start": "node build"
+	},
+	"devDependencies": {
+		"@material/material-color-utilities": "^0.4.0",
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/node": "^26.6.10",
+		"drizzle-kit": "^0.31.11",
+		"puppeteer-core": "^25.19.0",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"tsx": "^4.23.15",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2",
+		"zxing-wasm": "^3.1.8"
+	},
+	"dependencies": {
+		"better-sqlite3": "^13.2.0",
+		"drizzle-orm": "^0.45.4"
+	}
+}

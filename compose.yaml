@@ -1,0 +1,19 @@
+# The whole deployment. On TrueNAS: Apps, Discover, Install via YAML, paste this
+# with the three marked values changed. See docs/DEPLOY.md.
+services:
+  trimodal:
+    image: trimodal-web:latest
+    build: .
+    restart: unless-stopped
+    # Whoever owns the dataset below. 568 is the `apps` user on TrueNAS.
+    user: '568:568'
+    environment:
+      # CHANGE: the https address the phone uses, exactly, with no trailing slash.
+      ORIGIN: https://nas.example.ts.net
+      # CHANGE: your time zone. A day in the log is a day on this calendar.
+      TRIMODAL_TZ: America/Denver
+    ports:
+      - '3000:3000'
+    volumes:
+      # CHANGE: a dataset for the database. Snapshot it; that is the backup.
+      - /mnt/tank/apps/trimodal:/data
