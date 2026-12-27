@@ -482,3 +482,6 @@ try {
 	await browser.close();
 	await server.stop();
 }
+// Chrome can leave a helper holding a pipe open, which would keep this process alive.
+// A failure never gets here: it is rethrown above and ends the run with an error.
+process.exit(0);
